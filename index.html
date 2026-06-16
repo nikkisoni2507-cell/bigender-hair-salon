@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bigender Hair Salon - Luxury Hair & Beauty Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#fafaf8;
+color:#333;
+}
+
+.notice{
+background:#fff3cd;
+padding:12px;
+text-align:center;
+font-weight:600;
+font-size:14px;
+}
+
+header{
+background:rgba(0,0,0,0.7);
+color:white;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:fixed;
+width:100%;
+top:0;
+z-index:1000;
+backdrop-filter:blur(10px);
+}
+
+.logo{
+font-family:'Playfair Display',serif;
+font-size:28px;
+font-weight:700;
+letter-spacing:1px;
+color:#d4af37;
+}
+
+.tagline{
+color:#d4af37;
+font-size:12px;
+font-weight:600;
+letter-spacing:2px;
+}
+
+.hero{
+height:100vh;
+background:linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+margin-top:60px;
+}
+
+.hero-content{
+max-width:900px;
+padding:40px;
+color:white;
+animation:fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:80px;
+font-weight:700;
+margin-bottom:20px;
+letter-spacing:2px;
+}
+
+.hero .tagline-hero{
+font-size:24px;
+color:#d4af37;
+margin-bottom:15px;
+font-weight:300;
+letter-spacing:1px;
+}
+
+.hero p{
+font-size:18px;
+line-height:1.8;
+margin-bottom:25px;
+font-weight:300;
+}
+
+.rating{
+color:#d4af37;
+font-weight:700;
+font-size:18px;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:16px 40px;
+margin:12px;
+background:#d4af37;
+color:#1a1a1a;
+text-decoration:none;
+font-weight:700;
+border-radius:50px;
+transition:all 0.3s ease;
+letter-spacing:1px;
+cursor:pointer;
+border:2px solid #d4af37;
+}
+
+.btn:hover{
+background:transparent;
+color:#d4af37;
+transform:scale(1.05);
+}
+
+.section{
+padding:100px 8%;
+}
+
+.section-title{
+font-family:'Playfair Display',serif;
+font-size:48px;
+text-align:center;
+margin-bottom:60px;
+color:#1a1a1a;
+letter-spacing:1px;
+position:relative;
+}
+
+.section-title::after{
+content:'';
+display:block;
+width:80px;
+height:3px;
+background:#d4af37;
+margin:20px auto 0;
+}
+
+.about-salon{
+padding:120px 8%;
+background:linear-gradient(rgba(255,255,255,0.95),rgba(255,255,255,0.95)),url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1600&q=80');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+text-align:center;
+}
+
+.about-content{
+max-width:900px;
+margin:0 auto;
+}
+
+.about-content h2{
+font-family:'Playfair Display',serif;
+font-size:42px;
+margin-bottom:30px;
+color:#1a1a1a;
+}
+
+.about-content p{
+font-size:18px;
+line-height:2;
+color:#555;
+font-weight:300;
+}
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:40px;
+margin-bottom:80px;
+}
+
+.service-card{
+background:white;
+padding:40px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 10px 40px rgba(0,0,0,0.08);
+transition:transform 0.3s ease, box-shadow 0.3s ease;
+border-top:4px solid #d4af37;
+}
+
+.service-card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 50px rgba(0,0,0,0.12);
+}
+
+.service-icon{
+font-size:48px;
+margin-bottom:15px;
+}
+
+.service-card h3{
+font-family:'Playfair Display',serif;
+font-size:24px;
+margin-bottom:15px;
+color:#1a1a1a;
+}
+
+.service-card p{
+font-size:16px;
+color:#666;
+line-height:1.6;
+}
+
+.gallery{
+padding:100px 8%;
+background:#fff;
+}
+
+.gallery h2{
+font-family:'Playfair Display',serif;
+font-size:48px;
+text-align:center;
+margin-bottom:60px;
+color:#1a1a1a;
+letter-spacing:1px;
+}
+
+.gallery h2::after{
+content:'';
+display:block;
+width:80px;
+height:3px;
+background:#d4af37;
+margin:20px auto 0;
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.gallery-img{
+position:relative;
+overflow:hidden;
+border-radius:12px;
+box-shadow:0 15px 40px rgba(0,0,0,0.1);
+height:350px;
+}
+
+.gallery-img img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform 0.4s ease;
+}
+
+.gallery-img:hover img{
+transform:scale(1.08);
+}
+
+.testimonials{
+padding:100px 8%;
+background:linear-gradient(135deg,#1a1a1a 0%,#2d2d2d 100%);
+color:white;
+}
+
+.testimonials h2{
+font-family:'Playfair Display',serif;
+font-size:48px;
+text-align:center;
+margin-bottom:60px;
+letter-spacing:1px;
+}
+
+.testimonials h2::after{
+content:'';
+display:block;
+width:80px;
+height:3px;
+background:#d4af37;
+margin:20px auto 0;
+}
+
+.testimonials-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.testimonial-card{
+background:rgba(255,255,255,0.05);
+padding:40px;
+border-radius:12px;
+border-left:4px solid #d4af37;
+backdrop-filter:blur(10px);
+}
+
+.testimonial-card .stars{
+color:#d4af37;
+margin-bottom:15px;
+font-size:18px;
+}
+
+.testimonial-card p{
+font-size:16px;
+line-height:1.8;
+margin-bottom:15px;
+font-style:italic;
+}
+
+.client-name{
+font-weight:700;
+color:#d4af37;
+}
+
+.contact-section{
+padding:100px 8%;
+background:linear-gradient(rgba(255,255,255,0.95),rgba(255,255,255,0.95)),url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1600&q=80');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+text-align:center;
+}
+
+.contact-section h2{
+font-family:'Playfair Display',serif;
+font-size:48px;
+margin-bottom:30px;
+color:#1a1a1a;
+letter-spacing:1px;
+}
+
+.contact-section h2::after{
+content:'';
+display:block;
+width:80px;
+height:3px;
+background:#d4af37;
+margin:20px auto 0;
+}
+
+.contact-info{
+max-width:800px;
+margin:60px auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+}
+
+.contact-item{
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.contact-item h3{
+font-family:'Playfair Display',serif;
+font-size:22px;
+margin-bottom:15px;
+color:#1a1a1a;
+}
+
+.contact-item p{
+font-size:18px;
+color:#666;
+font-weight:600;
+}
+
+footer{
+background:#1a1a1a;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+footer p{
+font-size:14px;
+}
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+gap:8px;
+}
+
+.hero h1{
+font-size:48px;
+}
+
+.hero .tagline-hero{
+font-size:18px;
+}
+
+.section{
+padding:60px 5%;
+}
+
+.section-title{
+font-size:36px;
+}
+
+.btn{
+display:block;
+margin:10px 0;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="notice">
+✨ Personal redesign project for practice. Not affiliated with Bigender Hair Salon. ✨
+</div>
+
+<header>
+<div>
+<div class="logo">✂️ BIGENDER</div>
+<div class="tagline">LUXURY SALON</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Bigender Hair Salon</h1>
+<p class="tagline-hero">Luxury Hair Styling • Hair Botox • Keratin Treatments • Bridal Makeup</p>
+<p class="rating">⭐ 4.9 Rating | 120+ Happy Clients | Award-Winning Service</p>
+<a href="tel:+918619970445" class="btn">📞 Call Now</a>
+<a href="https://wa.me/918619970445" class="btn">📅 Book Appointment</a>
+</div>
+</section>
+
+<section class="about-salon">
+<div class="about-content">
+<h2>Welcome to Luxury Hair & Beauty Experience</h2>
+<p>
+Located near Nangal Puliya, Jaipur, Bigender Hair Salon is your ultimate destination for premium hair and beauty services. 
+With over a decade of excellence, we specialize in cutting-edge treatments including Hair Botox, Keratin Treatments, 
+Professional Hair Coloring, Premium Haircuts, and Bridal Makeup.<br><br>
+
+Our mission is simple: to provide every client with a luxury salon experience using international techniques 
+and premium products. Our highly trained professionals are passionate about transforming your look and boosting your confidence. 
+Whether you're preparing for a special occasion or simply want to pamper yourself, we're here to create magic! ✨
+</p>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Our Premium Services</h2>
+<div class="services-grid">
+
+<div class="service-card">
+<div class="service-icon">💇</div>
+<h3>Hair Botox</h3>
+<p>Revolutionary protein-enriched treatment that repairs and smooths damaged hair, leaving it silky and lustrous. Perfect for all hair types.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">✨</div>
+<h3>Keratin Treatment</h3>
+<p>Advanced keratin infusion to straighten, strengthen, and rejuvenate your hair. Say goodbye to frizz and hello to sleek perfection.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🎨</div>
+<h3>Professional Coloring</h3>
+<p>Expert hair coloring using premium international brands. From subtle highlights to bold transformations, we create stunning results.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">💐</div>
+<h3>Bridal Makeup</h3>
+<p>Stunning bridal makeup packages designed to make you look radiant on your special day. Flawless, long-lasting, and camera-ready.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">✂️</div>
+<h3>Premium Haircuts</h3>
+<p>Precision haircuts by expert stylists. From trendy cuts to classic styles, we personalize every cut to suit your face and personality.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">💆</div>
+<h3>Hair Spa & Treatments</h3>
+<p>Rejuvenating hair spa sessions with organic products. Deep conditioning, scalp massage, and restoration treatments for healthy hair.</p>
+</div>
+
+</div>
+</section>
+
+<section class="gallery">
+<h2>Luxury Salon Experience</h2>
+<div class="gallery-grid">
+
+<div class="gallery-img">
+<img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=80" alt="Professional Hair Styling">
+</div>
+
+<div class="gallery-img">
+<img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=80" alt="Expert Hair Treatment">
+</div>
+
+<div class="gallery-img">
+<img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=80" alt="Salon Interior">
+</div>
+
+<div class="gallery-img">
+<img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80" alt="Hair Transformation">
+</div>
+
+<div class="gallery-img">
+<img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=80" alt="Beauty Session">
+</div>
+
+<div class="gallery-img">
+<img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80" alt="Luxury Salon">
+</div>
+
+</div>
+</section>
+
+<section class="testimonials">
+<h2>What Our Clients Say</h2>
+<div class="testimonials-grid">
+
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"Bigender transformed my hair completely! The Hair Botox treatment is absolutely magical. Priya and her team are true professionals!"</p>
+<p class="client-name">- Anjali Sharma</p>
+</div>
+
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"Best bridal makeup experience ever! I felt like a princess on my wedding day. Thank you for making me look and feel amazing!"</p>
+<p class="client-name">- Neha Verma</p>
+</div>
+
+<div class="testimonial-card">
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>"The keratin treatment gave me back my smooth, manageable hair. Worth every penny! The salon atmosphere is so relaxing too."</p>
+<p class="client-name">- Priya Kapoor</p>
+</div>
+
+</div>
+</section>
+
+<section class="contact-section">
+<h2>Get In Touch</h2>
+<div class="contact-info">
+
+<div class="contact-item">
+<h3>📍 Location</h3>
+<p>Nangal Puliya<br>Jaipur, Rajasthan</p>
+</div>
+
+<div class="contact-item">
+<h3>📞 Phone</h3>
+<p>+91 86199 70445</p>
+</div>
+
+<div class="contact-item">
+<h3>🕒 Hours</h3>
+<p>10:00 AM - 8:00 PM<br>Daily (Open All Days)</p>
+</div>
+
+</div>
+
+<div style="margin-top:50px;">
+<a href="tel:+918619970445" class="btn">📞 Call Us</a>
+<a href="https://wa.me/918619970445" class="btn">💬 WhatsApp Now</a>
+</div>
+</section>
+
+<footer>
+<p>© 2025 Bigender Hair Salon – Luxury Portfolio Redesign Project</p>
+<p style="font-size:12px; margin-top:10px;">✨ Experience the Luxury ✨</p>
+</footer>
+
+</body>
+</html>
